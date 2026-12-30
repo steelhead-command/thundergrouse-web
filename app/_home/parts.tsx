@@ -22,7 +22,8 @@ export type EntryData = {
   summary: string;
   detail?: string;
   facts: readonly { label: string; value: string }[];
-  primary: EntryLink;
+  /* Left out until there is somewhere to send people, such as an App Store page. */
+  primary?: EntryLink;
   secondary?: readonly EntryLink[];
 };
 
@@ -134,27 +135,36 @@ export function Entry({
             <Status live={entry.live}>{entry.status}</Status>
           </p>
         </div>
-        <div className={s.entryActions}>
-          <ExternalLink
-            href={entry.primary.href}
-            className={`${s.button} ${entry.live ? s.buttonPrimary : s.buttonQuiet}`}
-          >
-            {entry.primary.label}
-            <ExternalIcon />
-          </ExternalLink>
-          {entry.secondary && entry.secondary.length > 0 ? (
-            <ul className={s.linkRow}>
-              {entry.secondary.map((l) => (
-                <li key={l.href}>
-                  <ExternalLink href={l.href} className={s.link}>
-                    {l.label}
-                    <ExternalIcon size={10} />
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
+        {entry.primary ? (
+          <div className={s.entryActions}>
+            {entry.primary.href.startsWith("#") ? (
+              // A jump on this page, such as to a demo film.
+              <a href={entry.primary.href} className={`${s.button} ${s.buttonPrimary}`}>
+                {entry.primary.label}
+              </a>
+            ) : (
+              <ExternalLink
+                href={entry.primary.href}
+                className={`${s.button} ${entry.live ? s.buttonPrimary : s.buttonQuiet}`}
+              >
+                {entry.primary.label}
+                <ExternalIcon />
+              </ExternalLink>
+            )}
+            {entry.secondary && entry.secondary.length > 0 ? (
+              <ul className={s.linkRow}>
+                {entry.secondary.map((l) => (
+                  <li key={l.href}>
+                    <ExternalLink href={l.href} className={s.link}>
+                      {l.label}
+                      <ExternalIcon size={10} />
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <div className={`${s.entryBody} ${hasFacts ? "" : s.entryBodySolo}`}>

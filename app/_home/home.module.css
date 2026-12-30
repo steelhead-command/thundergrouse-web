@@ -25,7 +25,7 @@
   --wash-2: rgba(85, 184, 240, 0.3);
   --wash-3: rgba(0, 103, 158, 0.11);
   --shot-outline: rgba(14, 26, 34, 0.07);
-  /* Games shelf: CHOP's auburn, AA on white cards. */
+  /* Games shelf: a warm auburn, AA on white cards. */
   --warm-text: #8b5a3c;
   --warm-mark: #a8693f;
   --warm-quiet-bg: #f6ede6;
@@ -1049,6 +1049,73 @@
   }
 }
 
+/* Mac windows: a wider strip on phone, two across on desktop */
+
+.shotsWide .shot {
+  flex-basis: 300px;
+}
+
+.shotsWide .shotImg {
+  border-radius: 10px;
+}
+
+video.shotImg {
+  object-fit: cover;
+  background-color: #000;
+}
+
+@media (min-width: 1024px) {
+  .shotsWide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}
+
+/* Project Raven: the clip beside its purpose, stacked on phones */
+
+.filmShot {
+  scroll-margin-top: 24px;
+}
+
+.ravenCard {
+  display: grid;
+  gap: 24px;
+  padding: 20px;
+  scroll-margin-top: 24px;
+}
+
+.ravenVideo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 810 / 930;
+  border-radius: 14px;
+  background-color: #f4ecdd;
+}
+
+.ravenSummary {
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.ravenPart {
+  margin-top: 22px;
+}
+
+.ravenPart .detail {
+  margin-top: 6px;
+}
+
+@media (min-width: 768px) {
+  .ravenCard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 40px;
+  }
+}
+
 /* Features: a tidy grid, each with an accent tick on a hairline */
 
 .featureGrid {
@@ -1170,6 +1237,85 @@
 
 .moreBody {
   margin-top: 20px;
+}
+
+/* The skills drop-down under the game: a full-width bar that opens into a list */
+.skills {
+  margin-top: 28px;
+  scroll-margin-top: 24px;
+}
+
+.skillsSummary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: var(--quiet-bg);
+  color: var(--link);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.15s ease;
+}
+
+.skillsSummary::-webkit-details-marker {
+  display: none;
+}
+
+.skillsSummary:hover {
+  background: var(--quiet-bg-hover);
+}
+
+.skillsTitle {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.skillsCount {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.skillsBody {
+  padding-top: 20px;
+}
+
+.skillsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 14px;
+}
+
+.skillsGroup {
+  margin-top: 28px;
+}
+
+.skillsList {
+  display: grid;
+  gap: 18px 32px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.skillsName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.skillsNote {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+@media (min-width: 768px) {
+  .skillsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Phone shows two lead features; the other two move into "More features". */

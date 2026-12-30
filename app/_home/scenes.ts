@@ -4,7 +4,6 @@
 // Ported from the approved demo (thundergrouse-3d-ideas.html, three.js r128).
 
 import {
-  BoxGeometry,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
@@ -349,8 +348,9 @@ export function startShelf(canvas: HTMLCanvasElement, items: readonly ShelfItem[
     const shadowMat = new MeshBasicMaterial({ map: new CanvasTexture(blob()), transparent: true, depthWrite: false });
     const dropGeo = new SphereGeometry(1, 20, 14);
     const dropMat = new MeshStandardMaterial({ roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.85 });
-    const chipGeo = new BoxGeometry(0.16, 0.07, 0.05);
-    const chipMat = new MeshStandardMaterial({ color: "#c98a52", emissive: "#7a2e0a", emissiveIntensity: 0.35, roughness: 0.7 });
+    // Egg-shaped, like a spore under the microscope, in the red of the pin on the app icon.
+    const sporeGeo = new SphereGeometry(1, 20, 14).scale(1, 0.72, 0.72);
+    const sporeMat = new MeshStandardMaterial({ color: "#a5211c", emissive: "#a5211c", emissiveIntensity: 0.3, roughness: 0.4 });
     let hovered = -1;
     // Ready once every face has its picture; until then the page's flat icons show.
     let waiting = items.filter((it) => "image" in it).length;
@@ -374,15 +374,15 @@ export function startShelf(canvas: HTMLCanvasElement, items: readonly ShelfItem[
       group.add(new Mesh(tileGeo, [face, side]));
       const shadow = new Mesh(shadowGeo, shadowMat);
       scene.add(group, shadow);
-      // Water droplets orbit a utility; wood chips tumble around a game.
+      // Water droplets orbit a utility; mushroom spores drift around a game.
       const drop = it.kind === "utility";
       const n = drop ? 11 : 9;
       const bits = Array.from({ length: n }, (_, j) => {
-        const m = new Mesh(drop ? dropGeo : chipGeo, drop ? dropMat : chipMat);
+        const m = new Mesh(drop ? dropGeo : sporeGeo, drop ? dropMat : sporeMat);
         scene.add(m);
         return {
           m,
-          size: drop ? 0.05 + Math.random() * 0.09 : 1,
+          size: drop ? 0.05 + Math.random() * 0.09 : 0.045 + Math.random() * 0.05,
           rad: drop ? 1.15 + Math.random() * 0.55 : 1.1 + Math.random() * 0.5,
           a: (j / n) * 6.28 + i, // evenly spaced, so a still frame is balanced
           sp: drop ? 0.25 + Math.random() * 0.35 : -(0.3 + Math.random() * 0.4),
@@ -446,7 +446,7 @@ export function startShelf(canvas: HTMLCanvasElement, items: readonly ShelfItem[
           col = Math.min(col, r.width);
         });
         s = (Math.min(col * 0.6, h * 0.5) * unit) / SIZE;
-        // Orbits shrink near the canvas sides so droplets and chips are not cut off on phones.
+        // Orbits shrink near the canvas sides so droplets and spores are not cut off on phones.
         for (const tl of tiles) tl.orbit = MathUtils.clamp(((w / 2) * unit - Math.abs(tl.x)) / (2 * s), 0.8, 1);
         y = hh * 0.12; // a little above centre, leaving room for the names below
       },
@@ -477,7 +477,7 @@ export function startShelf(canvas: HTMLCanvasElement, items: readonly ShelfItem[
               Math.sin(a) * b.rad * s * tl.orbit + b.zo * 0.3,
             );
             b.m.scale.setScalar(b.size * s);
-            if (b.tumble) b.m.rotation.set(b.rx + t * 1.3, b.ry + t * 0.9, 0);
+            if (b.tumble) b.m.rotation.set(b.rx + t * 0.7, b.ry + t * 0.5, 0);
           }
         });
       },
@@ -502,7 +502,7 @@ function rounded(size: number, r: number) {
   return s;
 }
 
-// A lettered face, like CHOP's tile on the page: the letter in white on the product's colour.
+// A lettered face, like a letter tile on the page: the letter in white on the product's colour.
 function letterFace(letter: string, color: string) {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
